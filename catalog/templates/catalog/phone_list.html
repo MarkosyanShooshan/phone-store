@@ -1,0 +1,19 @@
+{% extends "catalog/base.html" %}
+
+{% block title %} Phone Catalog {% endblock %}
+
+{% block content %}
+<div class="phone-container">
+    {% for phone in phones %}
+    <div class="phone-card">
+        <img src="{{ phone.image.url }}" alt="{{ phone.model }}">
+        <h2>{{ phone.brand }} {{ phone.model }}</h2>
+        <p>${{ phone.price }}</p>
+        <p class="description">{{ phone.description }}</p> 
+</div>
+    </div>
+    {% empty %}
+    <p>No phone yet.</p>
+    {% endfor %}
+</div>
+{% endblock  %}
